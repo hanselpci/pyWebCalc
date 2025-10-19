@@ -2,6 +2,8 @@ import os
 import subprocess
 import sys
 
+# TODO: Fix error “Nuitka not found, please install it first: pip install nuitka”
+
 def build_app():
     """use Nuitka to build the application"""
 
@@ -9,23 +11,29 @@ def build_app():
     project_dir = os.path.dirname(os.path.abspath(__file__))
     os.chdir(project_dir)
 
+    env = os.environ.copy()
+
     # Nuitka build command
     cmd = [
+        'workon',
+        'webapp',
+        '&&',
+        'python',
+        '-m',
         'nuitka',
         '--standalone',
         '--onefile',
         '--windows-console-mode=disable',
-        '--include-package-data=src/backend',
         '--include-data-dir=./web=web',
-        '--output-filename=CalculatorApp',
-        '--output-dir=dist',
+        '--output-filename=WebCalc',
+        '--output-dir=output',
         '--windows-icon-from-ico=assets/icon.ico',  # optional: add icon
         'src/webcalc.py'
     ]
 
     try:
-        print("Start building the application...")
-        subprocess.run(cmd, check=True)
+        print(f"Start building the application... {' '.join(cmd)}")
+        subprocess.run(cmd, check=True, env=env)
         print("Build completed!")
     except subprocess.CalledProcessError as e:
         print(f"Build failed: {e}")
