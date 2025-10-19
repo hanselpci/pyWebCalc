@@ -9,7 +9,7 @@ class Calculator {
         const calculateBtn = document.getElementById('calculateBtn');
         calculateBtn.addEventListener('click', () => this.calculate());
 
-        // 回车键支持
+    // Support Enter key
         document.getElementById('num1').addEventListener('keypress', (e) => {
             if (e.key === 'Enter') this.calculate();
         });
@@ -22,10 +22,10 @@ class Calculator {
     async checkBackendHealth() {
         try {
             const response = await fetch(`${this.apiBase}/api/health`);
-            if (!response.ok) throw new Error('后端服务未启动');
-            console.log('后端服务连接正常');
+            if (!response.ok) throw new Error('Backend service is not running');
+            console.log('Backend service is reachable');
         } catch (error) {
-            this.showError('无法连接到后端服务，请确保应用程序已正确启动');
+            this.showError('Unable to connect to backend service. Please ensure the application is started correctly');
         }
     }
 
@@ -33,7 +33,7 @@ class Calculator {
         const num1 = document.getElementById('num1').value;
         const num2 = document.getElementById('num2').value;
 
-        // 验证输入
+    // Validate input
         if (!this.validateInput(num1, num2)) {
             return;
         }
@@ -63,11 +63,11 @@ class Calculator {
             if (data.status === 'success') {
                 this.showResult(data);
             } else {
-                throw new Error(data.message || '计算失败');
+                throw new Error(data.message || 'Calculation failed');
             }
 
         } catch (error) {
-            this.showError(`计算错误: ${error.message}`);
+            this.showError(`Calculation error: ${error.message}`);
         } finally {
             this.showLoading(false);
         }
@@ -75,12 +75,12 @@ class Calculator {
 
     validateInput(num1, num2) {
         if (num1 === '' || num2 === '') {
-            this.showError('请输入两个数字');
+            this.showError('Please enter two numbers');
             return false;
         }
 
         if (isNaN(num1) || isNaN(num2)) {
-            this.showError('请输入有效的数字');
+            this.showError('Please enter valid numbers');
             return false;
         }
 
@@ -90,10 +90,10 @@ class Calculator {
     showLoading(show) {
         const button = document.getElementById('calculateBtn');
         if (show) {
-            button.innerHTML = '<div class="loading"></div> 计算中...';
+            button.innerHTML = '<div class="loading"></div> Calculating...';
             button.disabled = true;
         } else {
-            button.textContent = '计算相加结果';
+            button.textContent = 'Calculate Sum';
             button.disabled = false;
         }
     }
@@ -126,7 +126,7 @@ class Calculator {
     }
 }
 
-// 当页面加载完成后初始化计算器
+// Initialize calculator when the page has loaded
 document.addEventListener('DOMContentLoaded', () => {
     new Calculator();
 });

@@ -7,11 +7,11 @@ from backend import app
 import uvicorn
 
 def run_server():
-    """在单独线程中运行FastAPI服务器"""
+    """Run the FastAPI server in a separate thread"""
     uvicorn.run(app, host="127.0.0.1", port=8000, log_level="error")
 
 def get_resource_path(relative_path):
-    """获取资源文件的绝对路径，支持打包后和开发环境"""
+    """Get the absolute path to a resource file, supporting bundled and dev environments"""
     if hasattr(sys, '_MEIPASS'):
         return os.path.join(sys._MEIPASS, relative_path)
     return os.path.join(os.path.abspath("."), relative_path)
@@ -24,18 +24,18 @@ class Api:
         self.window = window
 
 def create_window():
-    """创建并配置webview窗口"""
+    """Create and configure the webview window"""
 
-    # 确保后端服务器已启动
+    # Ensure the backend server has started
     time.sleep(1)
 
-    # 获取HTML文件的路径
+    # Get the HTML file path
     html_file = get_resource_path("web/index.html")
 
-    # 检查文件是否存在
+    # Check if the file exists
     if not os.path.exists(html_file):
-        print(f"警告: 找不到HTML文件: {html_file}")
-        # 创建一个简单的备用HTML
+        print(f"Warning: HTML file not found: {html_file}")
+        # Create a simple fallback HTML
         html_content = """
         <html>
             <body>
@@ -50,7 +50,7 @@ def create_window():
     api = Api()
 
     window = webview.create_window(
-        '数字加法计算器',
+        'Number Addition Calculator',
         url=html_file,
         js_api=api,
         width=500,
