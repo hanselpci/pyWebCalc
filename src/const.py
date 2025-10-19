@@ -1,0 +1,7 @@
+HOST = "127.0.0.1"
+PORT = 8000
+SERVER_URL = f"http://{HOST}:{PORT}"
+WEB_DIR = "web"
+
+WIN_WIDTH = 500
+WIN_HEIGHT = 700

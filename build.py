@@ -3,13 +3,13 @@ import subprocess
 import sys
 
 def build_app():
-    """使用Nuitka打包应用程序"""
+    """use Nuitka to build the application"""
 
-    # 确保当前目录是项目目录
+    # ensure the current directory is the project directory
     project_dir = os.path.dirname(os.path.abspath(__file__))
     os.chdir(project_dir)
 
-    # Nuitka打包命令
+    # Nuitka build command
     cmd = [
         'nuitka',
         '--standalone',
@@ -19,19 +19,19 @@ def build_app():
         '--include-data-dir=./web=web',
         '--output-filename=CalculatorApp',
         '--output-dir=dist',
-        '--windows-icon-from-ico=assets/icon.ico',  # 可选：添加图标
-        'src/gui.py'
+        '--windows-icon-from-ico=assets/icon.ico',  # optional: add icon
+        'src/webcalc.py'
     ]
 
     try:
-        print("开始打包应用程序...")
+        print("Start building the application...")
         subprocess.run(cmd, check=True)
-        print("打包完成！")
+        print("Build completed!")
     except subprocess.CalledProcessError as e:
-        print(f"打包失败: {e}")
+        print(f"Build failed: {e}")
         sys.exit(1)
     except FileNotFoundError:
-        print("未找到Nuitka，请先安装: pip install nuitka")
+        print("Nuitka not found, please install it first: pip install nuitka")
         sys.exit(1)
 
 if __name__ == '__main__':
