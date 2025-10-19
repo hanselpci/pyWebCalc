@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数字加法计算器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>数字加法计算器</h1>
+            <p>输入两个数字，计算它们的和</p>
+        </header>
+
+        <main>
+            <div class="calculator">
+                <div class="input-group">
+                    <label for="num1">第一个数字:</label>
+                    <input type="number" id="num1" placeholder="输入数字" step="any">
+                </div>
+
+                <div class="input-group">
+                    <label for="num2">第二个数字:</label>
+                    <input type="number" id="num2" placeholder="输入数字" step="any">
+                </div>
+
+                <button id="calculateBtn" class="calculate-btn">计算相加结果</button>
+
+                <div id="result" class="result hidden">
+                    <h3>计算结果:</h3>
+                    <div id="calculation" class="calculation"></div>
+                    <div id="resultValue" class="result-value"></div>
+                </div>
+
+                <div id="error" class="error hidden">
+                    <p id="errorMessage"></p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by PyWebView + FastAPI</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
