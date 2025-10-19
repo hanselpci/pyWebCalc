@@ -1,5 +1,4 @@
 import os
-import sys
 from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -12,11 +11,22 @@ import const
 
 def get_resource_path(relative_path):
     """Get the absolute path to a resource file, supporting bundled and dev environments"""
-    if hasattr(sys, '_MEIPASS'):
-        return os.path.join(sys._MEIPASS, relative_path)
-    return os.path.join(os.path.abspath("."), relative_path)
 
-app = FastAPI(title="Calculator API")
+    is_compiled = '__compiled__' in globals()
+    if is_compiled:
+        # in bundled environment
+        base_path = Path(__file__).parent
+    else:
+        # in dev environment
+        base_path = Path(__file__).parent.parent
+
+    # convert short name format to long name format when in bundled environment
+    real_path = (base_path / relative_path).resolve()
+    # print(f"is_compiled is {'set' if is_compiled else 'not set'}.")
+    # print(f"Resource path for {relative_path}: {real_path}")
+    return real_path
+
+app = FastAPI(title="WebCalc API")
 
 # allow all origins for CORS
 app.add_middleware(
@@ -29,7 +39,7 @@ app.add_middleware(
 
 @app.get("/")
 async def read_root():
-    return FileResponse(get_resource_path(const.WEB_DIR + "/index.html"))
+    return FileResponse(get_resource_path(os.path.join(const.WEB_DIR, "index.html")))
 
 class Numbers(BaseModel):
     num1: float
@@ -53,9 +63,11 @@ async def health_check():
 def get_file_path(filename: str) -> Path:
     """Join the filename with the static directory path, preventing path traversal attacks"""
     # Normalize the path (e.g., avoid "../../etc/passwd" type attacks)
-    static_dir = Path(get_resource_path(const.WEB_DIR))
+    # use resolve() to get the absolute path
+    static_dir = get_resource_path(const.WEB_DIR)
 
     file_path =  (static_dir / filename).resolve()
+
     # Check if the file is within the static directory (prevent out-of-bound access)
     if not file_path.is_relative_to(static_dir):
         raise HTTPException(status_code=403, detail="Not authorized to access this file")
@@ -111,11 +123,6 @@ async def serve_static_file(file_path: str = ""):
         content=content,
         media_type=get_media_type(file_path.name)
     )
-
-
-
-
-
 
 
 

@@ -28,6 +28,7 @@ def build_app():
         '--output-filename=WebCalc',
         '--output-dir=output',
         '--windows-icon-from-ico=assets/icon.ico',  # optional: add icon
+        '--show-progress',
         'src/webcalc.py'
     ]
 
