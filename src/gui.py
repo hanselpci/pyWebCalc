@@ -63,12 +63,12 @@ def create_window():
     return window
 
 if __name__ == '__main__':
-    # 启动后端服务器线程
+    # Create and start the backend server thread
     server_thread = threading.Thread(target=run_server, daemon=True)
     server_thread.start()
 
-    # 创建GUI窗口
+    # Create the GUI window
     main_window = create_window()
 
-    # 启动webview
+    # Start the webview
     webview.start(debug=False)
